@@ -1,0 +1,13 @@
+<div class="token-meter" [class]="level()">
+  <div class="bar">
+    <div class="fill" [style.width.%]="percentUsed()"></div>
+  </div>
+  <div class="label">
+    <span>{{ tokensUsed() | number }} / {{ tokenBudget() | number }} context tokens</span>
+    @if (contextTruncated()) {
+      <span class="truncated-badge" title="Older messages were dropped to stay within the context window">
+        older history trimmed
+      </span>
+    }
+  </div>
+</div>

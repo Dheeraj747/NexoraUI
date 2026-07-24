@@ -1,0 +1,14 @@
+<div class="message-input">
+  <textarea
+    #textarea
+    [(ngModel)]="text"
+    (keydown)="onKeydown($event)"
+    (input)="autoGrow($event)"
+    [disabled]="disabled()"
+    placeholder="Message the assistant… (Shift+Enter for a new line)"
+    rows="1"
+  ></textarea>
+  <button (click)="submit()" [disabled]="disabled() || !text.trim()">
+    {{ disabled() ? '…' : 'Send' }}
+  </button>
+</div>

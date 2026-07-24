@@ -1,0 +1,24 @@
+<div class="message-list">
+  @if (messages().length === 0) {
+    <div class="empty-state">
+      <h2>Start a conversation</h2>
+      <p>Ask anything — your chat history and context are managed automatically.</p>
+    </div>
+  }
+
+  @for (msg of messages(); track $index) {
+    <div class="message-row" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+      <div class="bubble">
+        <span class="content">{{ msg.content }}</span>
+        @if (msg.streaming) {
+          <span class="cursor">▍</span>
+        }
+      </div>
+      @if (!msg.streaming && msg.tokenCount) {
+        <span class="meta">{{ msg.tokenCount }} tokens</span>
+      }
+    </div>
+  }
+
+  <div #scrollAnchor></div>
+</div>

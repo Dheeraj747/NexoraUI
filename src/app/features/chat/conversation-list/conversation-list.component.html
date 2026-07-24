@@ -1,0 +1,19 @@
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="brand">Nexora AI</div>
+    <p class="subtle">Context-aware assistant console</p>
+  </div>
+
+  <button class="new-chat-btn" (click)="newChat.emit()">+ New chat</button>
+
+  <div class="conversations">
+    @for (conv of conversations(); track conv._id) {
+      <div class="conversation-item" [class.active]="conv._id === activeId()" (click)="onSelect(conv._id)">
+        <span class="title">{{ conv.title }}</span>
+        <button class="delete-btn" title="Delete conversation" (click)="onDelete($event, conv._id)">✕</button>
+      </div>
+    } @empty {
+      <p class="empty">No conversations yet</p>
+    }
+  </div>
+</aside>

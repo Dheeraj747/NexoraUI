@@ -1,0 +1,42 @@
+<div class="chat-shell">
+  <app-conversation-list
+    [conversations]="conversations()"
+    [activeId]="activeConversationId()"
+    (select)="selectConversation($event)"
+    (newChat)="startNewChat()"
+    (remove)="deleteConversation($event)"
+  />
+
+  <section class="chat-main">
+    <header class="chat-header">
+      <div class="header-copy">
+        <span class="eyebrow">AI Workspace</span>
+        <h1>Chatbot</h1>
+      </div>
+
+      <div class="user-info">
+        <div class="user-chip">
+          <span class="avatar">{{ auth.currentUser()?.name?.charAt(0)?.toUpperCase() || 'U' }}</span>
+          <span>{{ auth.currentUser()?.name }}</span>
+        </div>
+        <button (click)="auth.logout()">Log out</button>
+      </div>
+    </header>
+
+    <div class="meter-wrap">
+      <app-token-meter
+        [tokensUsed]="contextTokensUsed()"
+        [tokenBudget]="contextTokenBudget()"
+        [contextTruncated]="contextTruncated()"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <div class="banner-error">{{ errorMessage() }}</div>
+    }
+
+    <app-message-list [messages]="messages()" />
+
+    <app-message-input [disabled]="streaming()" (send)="sendMessage($event)" />
+  </section>
+</div>

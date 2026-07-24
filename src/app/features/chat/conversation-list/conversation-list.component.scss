@@ -1,0 +1,114 @@
+.sidebar {
+  width: 300px;
+  min-width: 300px;
+  background: linear-gradient(180deg, #0b1220, #111827 68%);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 0.9rem;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-top {
+  padding: 0.3rem 0.15rem 0.45rem;
+
+  .brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+
+  .subtle {
+    margin: 0.2rem 0 0;
+    color: #94a3b8;
+    font-size: 0.76rem;
+  }
+}
+
+.new-chat-btn {
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(34, 211, 238, 0.18));
+  color: #f8fafc;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.38), rgba(34, 211, 238, 0.26));
+  }
+}
+
+.conversations {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 0.15rem;
+}
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: rgba(30, 41, 59, 0.88);
+    transform: translateX(2px);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.42), rgba(59, 130, 246, 0.33));
+    color: white;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .delete-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+    visibility: hidden;
+
+    &:hover {
+      color: #fda4af;
+      background: rgba(248, 113, 113, 0.12);
+    }
+  }
+
+  &:hover .delete-btn {
+    visibility: visible;
+  }
+}
+
+.empty {
+  color: #64748b;
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 1rem;
+}

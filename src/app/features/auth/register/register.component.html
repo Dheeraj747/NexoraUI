@@ -1,0 +1,42 @@
+<div class="auth-page">
+  <form class="auth-card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1>Create your account</h1>
+    <p class="subtitle">Start chatting in a few seconds</p>
+
+    <label>
+      Name
+      <input type="text" formControlName="name" placeholder="Jane Doe" autocomplete="name" />
+    </label>
+    @if (form.get('name')?.touched && form.get('name')?.invalid) {
+      <span class="field-error">Name must be at least 2 characters</span>
+    }
+
+    <label>
+      Email
+      <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+    </label>
+    @if (form.get('email')?.touched && form.get('email')?.invalid) {
+      <span class="field-error">Enter a valid email address</span>
+    }
+
+    <label>
+      Password
+      <input type="password" formControlName="password" placeholder="At least 6 characters" autocomplete="new-password" />
+    </label>
+    @if (form.get('password')?.touched && form.get('password')?.invalid) {
+      <span class="field-error">Password must be at least 6 characters</span>
+    }
+
+    @if (errorMessage()) {
+      <div class="form-error">{{ errorMessage() }}</div>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Creating account…' : 'Create account' }}
+    </button>
+
+    <p class="switch">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </form>
+</div>
